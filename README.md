@@ -82,5 +82,6 @@ A simple online gift-exchange draw app for Christmas parties and group events. O
 
 1. Create a Postgres database (Supabase or Neon recommended).
 2. Set `DATABASE_URL` and `NEXT_PUBLIC_APP_URL` in Vercel project settings.
+   For Supabase on serverless deployments, use the transaction pooler connection string (port 6543), not session mode.
 3. Run `npm run db:push` against the production database (or use migrations).
 4. Deploy the Next.js app to Vercel.

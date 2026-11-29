@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 
 type FormState = {
   name: string;
@@ -24,7 +23,6 @@ const initial: FormState = {
 };
 
 export function CreateEventForm() {
-  const router = useRouter();
   const [form, setForm] = useState<FormState>(initial);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,10 +38,14 @@ export function CreateEventForm() {
     setLoading(true);
     setError(null);
     try {
+      const payload = {
+        ...form,
+        eventDate: form.eventDate ? new Date(form.eventDate).toISOString() : "",
+      };
       const res = await fetch("/api/events", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to create event");
@@ -83,13 +85,12 @@ export function CreateEventForm() {
           >
             {copied ? "Copied!" : "Copy admin link"}
           </button>
-          <button
-            type="button"
-            onClick={() => router.push(result.adminPath)}
+          <a
+            href={result.adminPath}
             className="rounded-lg bg-red-700 px-4 py-2 text-sm font-medium text-white hover:bg-red-600"
           >
             Open admin dashboard
-          </button>
+          </a>
         </div>
       </div>
     );

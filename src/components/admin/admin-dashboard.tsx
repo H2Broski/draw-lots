@@ -120,7 +120,11 @@ export function AdminDashboard({
   async function saveSettings(e: React.FormEvent) {
     e.preventDefault();
     await run("settings", async () => {
-      await api(`${base}/event`, { method: "PATCH", body: JSON.stringify(settings) });
+      const payload = {
+        ...settings,
+        eventDate: settings.eventDate ? new Date(settings.eventDate).toISOString() : "",
+      };
+      await api(`${base}/event`, { method: "PATCH", body: JSON.stringify(payload) });
       flash("ok", "Event settings saved.");
     });
   }
